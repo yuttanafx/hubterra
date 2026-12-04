@@ -99,6 +99,16 @@ nav a:hover,nav a.on{color:#fff;border-color:var(--cyan)}
 .cta-box p{margin:0 0 16px;color:#c9ead8;position:relative}
 .cta-box .art{position:absolute;right:0;bottom:0;width:48%;height:100%}
 
+/* real photos */
+.hero .art{object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.tile .bg img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s ease}
+.tile:hover .bg img,.tile.open .bg img,.tile:focus-within .bg img{transform:scale(1.07)}
+.panel .art{object-fit:cover}
+.about .art,.inn .art{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.cta-box .art{object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.ncard img{display:block;width:100%;height:80px;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.tile .bg img{transition:none}}
+
 /* contact */
 .contact{padding:48px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);scroll-margin-top:70px}
 .contact h2{font-size:30px;margin-bottom:8px}
@@ -195,22 +205,7 @@ footer nav{margin:0 auto}
 
 <main id="top">
   <section class="hero" aria-labelledby="h1">
-    <svg class="art" viewBox="0 0 900 480" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="earth" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#4fb3ff"/><stop offset=".45" stop-color="#1550c8"/><stop offset="1" stop-color="#050f3a"/></radialGradient>
-        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".82" stop-color="#38bdf8" stop-opacity=".5"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-        <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
-        <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#052e16"/></linearGradient>
-      </defs>
-      <g data-stars="110" data-w="900" data-h="300"></g>
-      <circle cx="420" cy="330" r="300" fill="url(#halo)"/>
-      <circle cx="420" cy="330" r="250" fill="url(#earth)"/>
-      <g fill="#1f9d5a" opacity=".55"><path d="M300 230c30-30 70-20 90 5s-10 40-40 40-70-5-50-45z"/><path d="M430 200c30-20 70-10 80 20s-30 40-60 30-40-30-20-50z"/><path d="M340 330c25-10 50 5 45 30s-35 30-55 15-5-35 10-45z"/></g>
-      <g fill="#fde68a" opacity=".85"><circle cx="320" cy="250" r="1.6"/><circle cx="338" cy="258" r="1.4"/><circle cx="355" cy="246" r="1.8"/><circle cx="470" cy="226" r="1.5"/><circle cx="486" cy="238" r="1.6"/></g>
-      <g id="sky"></g>
-      <rect x="0" y="428" width="900" height="52" fill="url(#grd)"/>
-      <g transform="translate(760 70) rotate(-18)"><rect x="-6" y="-4" width="12" height="8" fill="#cbd5e1"/><g fill="#1d4ed8" stroke="#93c5fd" stroke-width=".6"><rect x="-44" y="-7" width="34" height="14"/><rect x="10" y="-7" width="34" height="14"/></g></g>
-    </svg>
+    <img class="art" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nasa_blue_marble.jpg?width=1600" alt="โลกจากอวกาศ (NASA)" referrerpolicy="no-referrer">
     <div class="wrap">
       <h1 id="h1">สำรวจอนาคตด้วย <span class="glow-text">เทคโนโลยีขั้นสูง</span></h1>
       <p>ผสานวิทยาศาสตร์ นวัตกรรม และปัญญาประดิษฐ์ เพื่อโลกที่ยั่งยืนและเจริญรุ่งเรือง</p>
@@ -222,27 +217,27 @@ footer nav{margin:0 auto}
     <section id="tech" aria-label="เทคโนโลยี 5 หมวด">
       <div class="tiles">
         <article class="tile" tabindex="0" aria-label="อวกาศและพลังงานไฮโดรเจน">
-          <div class="bg"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020617"/><stop offset="1" stop-color="#0b3b9a"/></linearGradient><radialGradient id="t1h" cx=".4" cy=".35"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient></defs><rect width="240" height="300" fill="url(#t1)"/><g data-stars="40" data-w="240" data-h="200"></g><circle cx="165" cy="190" r="48" fill="url(#t1h)" opacity=".9"/><text x="165" y="202" text-anchor="middle" font-family="Bai Jamjuree,sans-serif" font-weight="700" font-size="36" fill="#fff">H₂</text><ellipse cx="120" cy="330" rx="200" ry="70" fill="#1d6fe8" opacity=".8"/><g transform="translate(180 60) rotate(-20)"><rect x="-5" y="-4" width="10" height="8" fill="#cbd5e1"/><rect x="-36" y="-6" width="28" height="12" fill="#2563eb" stroke="#93c5fd" stroke-width=".5"/><rect x="8" y="-6" width="28" height="12" fill="#2563eb" stroke="#93c5fd" stroke-width=".5"/></g></svg></div>
+          <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brightly_lit_STS-135_on_launch_pad_39a.jpg?width=800" alt="ยานขนส่งอวกาศบนฐานปล่อย" loading="lazy" referrerpolicy="no-referrer"></div>
           <div class="txt"><span class="n">01</span><h3>อวกาศและพลังงานไฮโดรเจน</h3><span class="d">ไฮโดรเจนจากอากาศเพื่อพลังงานสะอาด</span><span class="more">ดูเพิ่มเติม →</span></div>
           <div class="pop"><h4>อวกาศและพลังงานไฮโดรเจน</h4><p>ไฮโดรเจนอิสระในอากาศมีเพียงราว 0.5 ppm จึงไม่คุ้มเก็บตรง ๆ ทางที่ทำได้คือดึงไอน้ำจากอากาศแล้วแยกด้วยไฟฟ้า</p><ul><li>เชื้อเพลิงจรวดและเซลล์เชื้อเพลิง</li><li>ผลิตจากไอน้ำในอากาศ: ต้นแบบห้องทดลอง</li></ul><div class="lvl idea">ระดับ: ต้นแบบห้องทดลอง</div></div>
         </article>
         <article class="tile" tabindex="0" aria-label="เทคโนโลยีชั้นบรรยากาศ">
-          <div class="bg"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#083344"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="240" height="300" fill="url(#t2)"/><g fill="none" stroke="#67e8f9" stroke-opacity=".6" stroke-width="1.5"><ellipse cx="150" cy="120" rx="80" ry="16"/><ellipse cx="150" cy="150" rx="62" ry="12"/><ellipse cx="150" cy="178" rx="44" ry="9"/></g><path d="M150 188c12 18 16 28 0 40-16-12-12-22 0-40z" fill="#bae6fd" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="60" cy="262" rx="70" ry="22"/><ellipse cx="130" cy="272" rx="60" ry="20"/><ellipse cx="200" cy="262" rx="50" ry="20"/></g></svg></div>
+          <div class="bg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_from_the_ISS.JPG?width=800" alt="ชั้นบรรยากาศโลกจากสถานีอวกาศ" loading="lazy" referrerpolicy="no-referrer"></div>
           <div class="txt"><span class="n">02</span><h3>เทคโนโลยีชั้นบรรยากาศ</h3><span class="d">ดูดซับ ควบแน่น และแยกสารในอากาศ</span><span class="more">ดูเพิ่มเติม →</span></div>
           <div class="pop"><h4>เทคโนโลยีชั้นบรรยากาศ</h4><p>ใช้การดูดซับและการควบแน่นเก็บน้ำหรือก๊าซจากอากาศ รวมถึงแยกก๊าซหลักด้วยการแช่แข็ง</p><ul><li>เครื่องผลิตน้ำจากอากาศ</li><li>วัสดุดูดซับ เช่น ซีโอไลต์และ MOF</li><li>ดักจับคาร์บอนไดออกไซด์จากอากาศ</li></ul><div class="lvl">ระดับ: ใช้จริงบางส่วน</div></div>
         </article>
         <article class="tile" tabindex="0" aria-label="เทคโนโลยีชีวไฟฟ้า">
-          <div class="bg"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs><rect width="240" height="300" fill="url(#t3)"/><g fill="none" stroke="#86efac" stroke-width="2" opacity=".85"><circle cx="165" cy="70" r="16"/><path d="M165 88c-26 0-36 14-36 38v62M165 88c26 0 36 14 36 38v62M140 120v90M190 120v90M150 200l-8 80M180 200l8 80"/></g><g fill="#fde047"><circle cx="165" cy="130" r="3"/><circle cx="150" cy="160" r="3"/><circle cx="182" cy="160" r="3"/><circle cx="165" cy="105" r="3"/></g><g fill="none" stroke="#bbf7d0" stroke-width="1.5" opacity=".7"><path d="M60 190l14-8 14 8v16l-14 8-14-8z"/><path d="M88 190l14-8 14 8v16l-14 8-14-8z"/></g></svg></div>
+          <div class="bg"><img src="https://cdn.pixabay.com/photo/2017/04/29/13/16/ecg-2270728_1280.jpg" alt="การตรวจคลื่นไฟฟ้าหัวใจ" loading="lazy" referrerpolicy="no-referrer"></div>
           <div class="txt"><span class="n">03</span><h3>เทคโนโลยีชีวไฟฟ้า</h3><span class="d">ประจุไฟฟ้าของกรดอะมิโนและซอฟต์แวร์</span><span class="more">ดูเพิ่มเติม →</span></div>
           <div class="pop"><h4>เทคโนโลยีชีวไฟฟ้า</h4><p>กรดอะมิโนมีประจุตามค่า pH และซอฟต์แวร์คำนวณประจุโปรตีนได้ แต่การบันทึกประจุจากร่างกายรายบุคคลยังไม่มีหลักฐานรองรับ</p><ul><li>ซอฟต์แวร์จำลองไฟฟ้าสถิตของโปรตีน</li><li>เซ็นเซอร์ชีวไฟฟ้า เช่น ECG</li></ul><div class="lvl idea">ระดับ: ส่วนใหญ่ยังเป็นแนวคิด</div></div>
         </article>
         <article class="tile" tabindex="0" aria-label="การเงินและเศรษฐกิจโลก">
-          <div class="bg"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0f05"/><stop offset="1" stop-color="#7c2d12"/></linearGradient><radialGradient id="t4g" cx=".4" cy=".35"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient></defs><rect width="240" height="300" fill="url(#t4)"/><circle cx="170" cy="130" r="48" fill="url(#t4g)"/><g fill="#fbbf24"><rect x="60" y="230" width="14" height="40"/><rect x="82" y="212" width="14" height="58"/><rect x="104" y="222" width="14" height="48"/><rect x="126" y="190" width="14" height="80"/><rect x="148" y="168" width="14" height="102"/><rect x="170" y="150" width="14" height="120"/><rect x="192" y="120" width="14" height="150"/></g><polyline points="60,215 104,200 148,150 192,95" fill="none" stroke="#fed7aa" stroke-width="2"/></svg></div>
+          <div class="bg"><img src="https://cdn.pixabay.com/photo/2018/01/17/04/14/stock-exchange-3087396_1280.jpg" alt="ตลาดหลักทรัพย์" loading="lazy" referrerpolicy="no-referrer"></div>
           <div class="txt"><span class="n">04</span><h3>การเงินและเศรษฐกิจโลก</h3><span class="d">วิเคราะห์ด้วยทีมอัลกอริทึม</span><span class="more">ดูเพิ่มเติม →</span></div>
           <div class="pop"><h4>การเงินและเศรษฐกิจโลก</h4><p>ทีมโมเดลอัลกอริทึมแบ่งงานกันอ่านข่าว ประเมินความเสี่ยง และพยากรณ์ตัวเลขเศรษฐกิจระยะสั้น</p><ul><li>ตรวจจับธุรกรรมผิดปกติ</li><li>nowcasting จากข้อมูลความถี่สูง</li></ul><div class="lvl">ระดับ: ใช้งานจริงในอุตสาหกรรม</div></div>
         </article>
         <article class="tile" tabindex="0" aria-label="เอไอในชีวิตประจำวัน">
-          <div class="bg"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="240" height="300" fill="url(#t5)"/><g fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity=".7"><circle cx="160" cy="170" r="30"/><circle cx="160" cy="170" r="52"/><circle cx="160" cy="170" r="74"/></g><g stroke="#ddd6fe" stroke-opacity=".5"><line x1="160" y1="170" x2="215" y2="120"/><line x1="160" y1="170" x2="100" y2="140"/><line x1="160" y1="170" x2="120" y2="240"/></g><g fill="#a78bfa"><circle cx="215" cy="120" r="7"/><circle cx="100" cy="140" r="7"/><circle cx="120" cy="240" r="7"/></g><circle cx="160" cy="170" r="14" fill="#22d3ee"/></svg></div>
+          <div class="bg"><img src="https://cdn.pixabay.com/photo/2021/10/11/17/36/technology-6701404_640.jpg" alt="เทคโนโลยีและการวิเคราะห์ข้อมูล" loading="lazy" referrerpolicy="no-referrer"></div>
           <div class="txt"><span class="n">05</span><h3>เอไอในชีวิตประจำวัน</h3><span class="d">เครื่องมือเอไอที่ใช้ได้วันนี้</span><span class="more">ดูเพิ่มเติม →</span></div>
           <div class="pop"><h4>เอไอในชีวิตประจำวัน</h4><p>เลือกและนำเครื่องมือเอไอมาใช้กับงานจริง ทั้งการเขียน สรุป แปลภาษา ถอดเสียง และวิเคราะห์ข้อมูล</p><ul><li>อบรมทีมงานใช้เอไออย่างปลอดภัย</li><li>แนวทางตรวจสอบคำตอบและปกป้องข้อมูล</li></ul><div class="lvl">ระดับ: ใช้งานแพร่หลาย</div></div>
         </article>
@@ -251,13 +246,13 @@ footer nav{margin:0 auto}
 
     <div class="row">
       <section class="panel about" id="about">
-        <svg class="art" viewBox="0 0 220 260" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="none" stroke="#7dd3fc" stroke-width="2"><ellipse cx="120" cy="170" rx="90" ry="24"/><ellipse cx="120" cy="170" rx="60" ry="14" opacity=".6"/></g><rect x="112" y="40" width="16" height="130" fill="#93c5fd"/><rect x="102" y="60" width="36" height="12" fill="#60a5fa"/><rect x="106" y="100" width="28" height="10" fill="#60a5fa"/><circle cx="120" cy="40" r="8" fill="#e0f2fe"/><g fill="#38bdf8" opacity=".7"><rect x="30" y="165" width="26" height="8"/><rect x="184" y="165" width="26" height="8"/></g></svg>
+        <img class="art" src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Marble_2022.jpg?width=800" alt="โลกจากอวกาศ" loading="lazy" referrerpolicy="no-referrer">
         <h2>เกี่ยวกับ <span class="glow-text">TerraTech Hub</span></h2>
         <p>ศูนย์รวมเทคโนโลยีที่มุ่งอธิบายและประเมินนวัตกรรมด้านอวกาศ พลังงาน วิทยาศาสตร์ การเงิน และเอไอ โดยแยกชัดว่าสิ่งใดใช้ได้จริงแล้ว และสิ่งใดยังเป็นงานวิจัย</p>
         <a class="btn" href="#contact">วิสัยทัศน์ของเรา →</a>
       </section>
       <section class="panel inn" id="innov">
-        <svg class="art" viewBox="0 0 160 220" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><radialGradient id="br" cx=".5" cy=".4"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient></defs><ellipse cx="90" cy="95" rx="62" ry="50" fill="url(#br)" opacity=".75"/><g fill="none" stroke="#e0f2fe" stroke-width="1.6" opacity=".8"><path d="M60 85c10-14 24-6 28 6s20 8 26-4M62 108c12 8 22-2 30 6s18 0 24-8"/></g><ellipse cx="90" cy="170" rx="58" ry="12" fill="none" stroke="#22d3ee" stroke-width="2"/><ellipse cx="90" cy="182" rx="44" ry="9" fill="none" stroke="#22d3ee" stroke-opacity=".6"/></svg>
+        <img class="art" src="https://commons.wikimedia.org/wiki/Special:FilePath/Thin_Line_of_Earth%27s_Atmosphere_and_the_Setting_Sun.jpg?width=800" alt="ชั้นบรรยากาศโลกตอนพระอาทิตย์ตก" loading="lazy" referrerpolicy="no-referrer">
         <h2>นวัตกรรมของเรา</h2>
         <ul>
           <li><i>1</i>พลังงานสะอาดจากอวกาศและบรรยากาศ</li>
@@ -283,13 +278,13 @@ footer nav{margin:0 auto}
       <section class="panel news" id="news">
         <h2>ข่าวและบทความ</h2>
         <div class="cards">
-          <div class="ncard"><svg viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#0b2a5b"/><path d="M0 80V50c40-20 80 10 120-10s60 0 80-10v50z" fill="#fb923c" opacity=".7"/><rect x="96" y="14" width="8" height="34" fill="#e2e8f0"/><path d="M96 14l4-8 4 8z" fill="#f87171"/></svg><div><span>เร็ว ๆ นี้</span>ไฮโดรเจนจากไอน้ำในอากาศทำงานอย่างไร</div></div>
-          <div class="ncard"><svg viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#052e2b"/><g fill="none" stroke="#5eead4" stroke-width="1.5"><path d="M30 40l12-7 12 7v14l-12 7-12-7z"/><path d="M54 40l12-7 12 7v14l-12 7-12-7z"/><path d="M110 20c20 10 20 40 0 50"/></g></svg><div><span>เร็ว ๆ นี้</span>กรดอะมิโนกับประจุไฟฟ้า สิ่งที่รู้และยังไม่รู้</div></div>
-          <div class="ncard"><svg viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="80" fill="#1e1b4b"/><polyline points="0,60 40,50 80,55 120,30 160,35 200,10" fill="none" stroke="#a78bfa" stroke-width="2"/></svg><div><span>เร็ว ๆ นี้</span>โมเดลพยากรณ์เศรษฐกิจ แม่นยำแค่ไหน</div></div>
+          <div class="ncard"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brightly_lit_STS-135_on_launch_pad_39a.jpg?width=800" alt="ยานขนส่งอวกาศ" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>ไฮโดรเจนจากไอน้ำในอากาศทำงานอย่างไร</div></div>
+          <div class="ncard"><img src="https://cdn.pixabay.com/photo/2017/04/29/13/16/ecg-2270728_1280.jpg" alt="การตรวจคลื่นไฟฟ้าหัวใจ" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>กรดอะมิโนกับประจุไฟฟ้า สิ่งที่รู้และยังไม่รู้</div></div>
+          <div class="ncard"><img src="https://cdn.pixabay.com/photo/2018/01/17/04/14/stock-exchange-3087396_1280.jpg" alt="ตลาดหลักทรัพย์" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>โมเดลพยากรณ์เศรษฐกิจ แม่นยำแค่ไหน</div></div>
         </div>
       </section>
       <section class="cta-box">
-        <svg class="art" viewBox="0 0 200 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><radialGradient id="sp" cx=".4" cy=".35"><stop offset="0" stop-color="#d1fae5" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".15"/></radialGradient></defs><circle cx="110" cy="120" r="80" fill="url(#sp)" stroke="#a7f3d0" stroke-opacity=".6"/><path d="M110 190v-50" stroke="#4ade80" stroke-width="4"/><path d="M110 150c-30 0-40-25-38-40 25-2 42 12 38 40zM110 140c24-2 38-20 36-36-22 0-38 14-36 36z" fill="#4ade80"/><ellipse cx="110" cy="198" rx="70" ry="12" fill="#166534"/></svg>
+        <img class="art" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=900" alt="โลกจากยานอพอลโล 17" loading="lazy" referrerpolicy="no-referrer">
         <h2>ร่วมสร้างโลกที่<span class="glow-text">ฉลาดและเขียวขจี</span>กว่าเดิม</h2>
         <p>เทคโนโลยีวันนี้ เพื่ออนาคตที่ดีกว่า</p>
         <a class="btn solid" href="#contact" style="align-self:flex-start;position:relative">ติดต่อเรา →</a>
@@ -335,21 +330,6 @@ footer nav{margin:0 auto}
 <script>
 (function(){
   var seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  // ดาว
-  document.querySelectorAll('g[data-stars]').forEach(function(g){
-    var n=+g.dataset.stars,w=+g.dataset.w,h=+g.dataset.h,o='';
-    for(var i=0;i<n;i++)o+='<circle cx="'+(rnd()*w).toFixed(1)+'" cy="'+(rnd()*h).toFixed(1)+'" r="'+(.4+rnd()*1.2).toFixed(2)+'" fill="#fff" opacity="'+(.3+rnd()*.7).toFixed(2)+'"/>';
-    g.innerHTML=o;
-  });
-  // เส้นขอบฟ้าเมือง
-  var sky=document.getElementById('sky'),b='',x=470;
-  while(x<890){
-    var w=14+rnd()*22,h=40+rnd()*(x>700?150:90),y=428-h;
-    b+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+h.toFixed(0)+'" fill="url(#bld)" opacity=".92"/>';
-    for(var wy=y+8;wy<420;wy+=10)for(var wx=x+3;wx<x+w-4;wx+=6)if(rnd()>.45)b+='<rect x="'+wx.toFixed(0)+'" y="'+wy.toFixed(0)+'" width="2.4" height="3.6" fill="#e0f2fe" opacity=".8"/>';
-    x+=w+3+rnd()*6;
-  }
-  sky.innerHTML=b;
   // กราฟตัวอย่าง
   var d=[30,34,32,40,38,46,44,52,50,48,58,62,60,68,64,72,70,78,76,84,80,90,88,98],pts=[],W=400,H=110,min=20,max=105;
   d.forEach(function(v,i){pts.push([i*W/(d.length-1),H-8-(v-min)/(max-min)*(H-20)])});
