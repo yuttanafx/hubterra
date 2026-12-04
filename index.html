@@ -110,6 +110,7 @@ nav a:hover,nav a.on{color:#fff;border-color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){.tile .bg img{transition:none}}
 
 /* contact */
+.contact .cert{padding:0;border-top:0;display:grid;place-items:center}
 .contact{padding:48px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);scroll-margin-top:70px}
 .contact h2{font-size:30px;margin-bottom:8px}
 .contact p{color:var(--muted);margin:0 0 18px;max-width:46ch}
@@ -296,27 +297,18 @@ footer nav{margin:0 auto}
         <h2>ติดต่อเรา</h2>
         <p>เล่าโจทย์หรือหมวดเทคโนโลยีที่สนใจ เราจะติดต่อกลับ</p>
         <dl>
-          <div><dt>อีเมล</dt><dd>[ใส่อีเมลของธุรกิจ]</dd></div>
-          <div><dt>โทรศัพท์</dt><dd>[ใส่เบอร์โทร]</dd></div>
+          <div><dt>อีเมล</dt><dd><a href="mailto:pichai.6022@gmail.com">pichai.6022@gmail.com</a></dd></div>
+          <div><dt>โทรศัพท์</dt><dd><a href="tel:0922732376">092-273-2376</a></dd></div>
           <div><dt>ที่อยู่</dt><dd>[ใส่ที่อยู่]</dd></div>
         </dl>
       </div>
-      <form id="f" novalidate>
-        <label for="n">ชื่อ<input id="n" autocomplete="name"></label>
-        <label for="e">อีเมลหรือเบอร์โทร<input id="e" autocomplete="email"></label>
-        <label for="m">โจทย์หรือหมวดที่สนใจ<textarea id="m"></textarea></label>
-        <button class="btn solid" type="submit">ส่งข้อความ</button>
-        <p class="msg" id="msg" role="status"></p>
-      </form>
+      <div class="cert"><figure>
+        <img src="assets/copyright-certificate.jpg" width="228" height="320" alt="หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์">
+        <figcaption>หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์</figcaption>
+      </figure></div>
     </section>
 
-    <section class="cert" id="cert" aria-labelledby="certh">
-      <h2 id="certh">ใบรับรองลิขสิทธิ์</h2>
-      <figure>
-        <img src="assets/copyright-certificate.jpg" width="228" height="320" loading="lazy" alt="หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์">
-        <figcaption>หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์</figcaption>
-      </figure>
-    </section>
+    
   </div>
 </main>
 
@@ -344,7 +336,6 @@ footer nav{margin:0 auto}
     t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click()}if(e.key==='Escape'){t.classList.remove('open');t.blur()}});
   });
   document.addEventListener('click',function(){tiles.forEach(function(x){x.classList.remove('open')})});
-  document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('msg').textContent='เวอร์ชันตัวอย่าง: ฟอร์มนี้ยังไม่ส่งข้อมูลไปที่ใด ใส่ช่องทางติดต่อจริงด้านซ้ายแทน'});
 })();
 </script>
 <script>
@@ -395,7 +386,6 @@ footer nav{margin:0 auto}
   }
   document.getElementById('langBtn').addEventListener('click',function(){setLang(lang==='th'?'en':'th')});
   document.getElementById('themeBtn').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light')});
-  document.getElementById('f').addEventListener('submit',function(){if(msg){msg.dataset.on='1';msg.textContent=MSG[lang]}});
   var saved=null;try{saved=localStorage.getItem('tth-lang')}catch(e){}
   if(saved==='en')setLang('en');
 })();
