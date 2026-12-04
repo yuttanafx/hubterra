@@ -110,7 +110,9 @@ nav a:hover,nav a.on{color:#fff;border-color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){.tile .bg img{transition:none}}
 
 /* contact */
-.contact .cert{padding:0;border-top:0;display:grid;place-items:center}
+.contact .cert{padding:0;border-top:0;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start}
+.contact .cert figure:nth-child(2){flex:1 1 260px;max-width:360px}
+.contact .cert figure:nth-child(2) img{width:100%}
 .contact{padding:48px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);scroll-margin-top:70px}
 .contact h2{font-size:30px;margin-bottom:8px}
 .contact p{color:var(--muted);margin:0 0 18px;max-width:46ch}
@@ -299,12 +301,15 @@ footer nav{margin:0 auto}
         <dl>
           <div><dt>อีเมล</dt><dd><a href="mailto:pichai.6022@gmail.com">pichai.6022@gmail.com</a></dd></div>
           <div><dt>โทรศัพท์</dt><dd><a href="tel:0922732376">092-273-2376</a></dd></div>
-          <div><dt>ที่อยู่</dt><dd>TERRAVOLTECO CO.,LTD</dd></div>
+          <div><dt>ที่อยู่</dt><dd>[ใส่ที่อยู่]</dd></div>
         </dl>
       </div>
       <div class="cert"><figure>
         <img src="assets/copyright-certificate.jpg" width="228" height="320" alt="หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์">
         <figcaption>หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์</figcaption>
+      </figure><figure>
+        <img src="assets/um-confirmation-letter.jpg" alt="หนังสือยืนยันจากมหาวิทยาลัยมลายา (Universiti Malaya)">
+        <figcaption>หนังสือยืนยันจาก Universiti Malaya</figcaption>
       </figure></div>
     </section>
 
