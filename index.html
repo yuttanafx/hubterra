@@ -119,10 +119,60 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;paddin
 footer nav{margin:0 auto}
 .legal{width:100%;font-size:12px;color:#7f8fb0;margin:0}
 
+/* header tools: language + day/night */
+.tools{display:flex;gap:8px;align-items:center}
+.tbtn{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:rgba(34,211,238,.08);color:var(--text);cursor:pointer;font:600 13px var(--f-display);letter-spacing:.02em;transition:background .2s,border-color .2s}
+.tbtn:hover{border-color:var(--cyan);background:rgba(34,211,238,.18)}
+.tbtn svg{width:18px;height:18px;display:block}
+#themeBtn .i-moon{display:none}
+
+/* copyright certificate (end of page) */
+.cert{padding:40px 0 56px;border-top:1px solid var(--line);text-align:center}
+.cert h2{font-size:22px;margin-bottom:16px}
+.cert figure{margin:0;display:inline-block;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:0 0 28px rgba(56,130,255,.18)}
+.cert img{display:block;width:228px;max-width:100%;height:auto;border-radius:6px;background:#fff}
+.cert figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* day mode */
+:root[data-theme="light"]{--bg:#eaf3ff;--panel:rgba(255,255,255,.82);--line:rgba(30,64,140,.2);--text:#0b1b3a;--muted:#4a5d82;color-scheme:light}
+[data-theme="light"] body{background:radial-gradient(1200px 600px at 80% -5%,#cfe6ff 0%,transparent 60%),radial-gradient(900px 500px at 0% 40%,#dbeaff 0%,transparent 60%),var(--bg)}
+[data-theme="light"] header.top{background:rgba(255,255,255,.9)}
+[data-theme="light"] .logo b span{color:#0369a1}
+[data-theme="light"] nav a:hover,[data-theme="light"] nav a.on{color:var(--text);border-color:#0e7490}
+[data-theme="light"] .btn{color:var(--text);border-color:#0e7490;background:rgba(14,116,144,.08);box-shadow:none}
+[data-theme="light"] .btn:hover{background:rgba(14,116,144,.16)}
+[data-theme="light"] .btn.solid{background:linear-gradient(90deg,#16a34a,#4ade80);border-color:#16a34a;color:#04210f;box-shadow:0 4px 14px rgba(22,163,74,.3)}
+[data-theme="light"] .tbtn{background:rgba(14,116,144,.08)}
+[data-theme="light"] .tbtn:hover{border-color:#0e7490;background:rgba(14,116,144,.16)}
+[data-theme="light"] #themeBtn .i-sun{display:none}
+[data-theme="light"] #themeBtn .i-moon{display:block}
+[data-theme="light"] .hero{background:linear-gradient(180deg,#a9d3ff 0%,#dcecff 70%,var(--bg) 100%)}
+[data-theme="light"] .hero .art g[data-stars]{opacity:0}
+[data-theme="light"] .hero p{color:#12264d;background:rgba(255,255,255,.62);padding:8px 14px;border-radius:12px;backdrop-filter:blur(4px);width:fit-content}
+[data-theme="light"] .hero .art rect[fill="url(#grd)"]{fill:#6fbf7e}
+[data-theme="light"] .tile{color:#eaf1ff}
+[data-theme="light"] .hero .art{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+[data-theme="light"] .glow-text{background:linear-gradient(90deg,#15803d,#0e7490);-webkit-background-clip:text;background-clip:text}
+[data-theme="light"] .panel{box-shadow:0 6px 24px rgba(30,64,140,.1),inset 0 0 40px rgba(56,130,255,.05)}
+[data-theme="light"] .panel p{color:#2b3f66}
+[data-theme="light"] .stat b{color:var(--text)}
+[data-theme="light"] .note{color:#b45309}
+[data-theme="light"] .chart polyline{stroke:#15803d}
+[data-theme="light"] .inn li i{border-color:#0e7490;color:#0e7490}
+[data-theme="light"] .ncard{background:rgba(255,255,255,.85)}
+[data-theme="light"] .ncard span{color:#0e7490}
+[data-theme="light"] .cta-box{background:linear-gradient(120deg,#e0f2fe,#dcfce7);border-color:rgba(22,163,74,.4)}
+[data-theme="light"] .cta-box p{color:#14532d}
+[data-theme="light"] input,[data-theme="light"] textarea{background:#fff}
+[data-theme="light"] footer{background:rgba(255,255,255,.9)}
+[data-theme="light"] .legal{color:#5a6c90}
+[data-theme="light"] .cert figure{box-shadow:0 6px 24px rgba(30,64,140,.14)}
+
 @media (max-width:1100px){.row{grid-template-columns:1fr 1fr}.row .stats-panel{grid-column:1/-1}.row2{grid-template-columns:1fr}}
 @media (max-width:860px){nav{display:none}.row,.contact{grid-template-columns:1fr}.hero .art{width:100%;opacity:.55}.hero{min-height:420px}header .btn{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .bg svg{transition:none}}
 </style>
+<script>try{if(localStorage.getItem('tth-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -133,6 +183,13 @@ footer nav{margin:0 auto}
   <nav aria-label="เมนูหลัก">
     <a class="on" href="#top">หน้าแรก</a><a href="#tech">เทคโนโลยี</a><a href="#innov">นวัตกรรม</a><a href="#data">ข้อมูล</a><a href="#news">ข่าวและบทความ</a><a href="#about">เกี่ยวกับเรา</a><a href="#contact">ติดต่อ</a>
   </nav>
+  <div class="tools">
+    <button class="tbtn" id="langBtn" type="button" aria-label="เปลี่ยนภาษา / Change language" title="ไทย / English"><span id="langTxt">EN</span></button>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="สลับโหมดกลางวัน/กลางคืน / Toggle day/night mode" title="กลางวัน / กลางคืน · Day / Night">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
   <a class="btn" href="#contact">เข้าร่วมเครือข่าย →</a>
 </div></header>
 
@@ -257,6 +314,14 @@ footer nav{margin:0 auto}
         <p class="msg" id="msg" role="status"></p>
       </form>
     </section>
+
+    <section class="cert" id="cert" aria-labelledby="certh">
+      <h2 id="certh">ใบรับรองลิขสิทธิ์</h2>
+      <figure>
+        <img src="assets/copyright-certificate.jpg" width="228" height="320" loading="lazy" alt="หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์">
+        <figcaption>หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์</figcaption>
+      </figure>
+    </section>
   </div>
 </main>
 
@@ -300,6 +365,59 @@ footer nav{margin:0 auto}
   });
   document.addEventListener('click',function(){tiles.forEach(function(x){x.classList.remove('open')})});
   document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('msg').textContent='เวอร์ชันตัวอย่าง: ฟอร์มนี้ยังไม่ส่งข้อมูลไปที่ใด ใส่ช่องทางติดต่อจริงด้านซ้ายแทน'});
+})();
+</script>
+<script>
+(function(){
+  var EN={"นวัตกรรมเพื่ออนาคตที่ดีกว่า": "Innovation for a better future", "หน้าแรก": "Home", "เทคโนโลยี": "Technology", "นวัตกรรม": "Innovation", "ข้อมูล": "Data", "ข่าวและบทความ": "News & Articles", "เกี่ยวกับเรา": "About Us", "ติดต่อ": "Contact", "เข้าร่วมเครือข่าย →": "Join the network →", "สำรวจอนาคตด้วย": "Explore the future with ", "เทคโนโลยีขั้นสูง": "advanced technology", "ผสานวิทยาศาสตร์ นวัตกรรม และปัญญาประดิษฐ์ เพื่อโลกที่ยั่งยืนและเจริญรุ่งเรือง": "Blending science, innovation and artificial intelligence for a sustainable, prosperous world", "ดูเทคโนโลยีของเรา →": "Explore our technology →", "อวกาศและพลังงานไฮโดรเจน": "Space & Hydrogen Energy", "ไฮโดรเจนจากอากาศเพื่อพลังงานสะอาด": "Hydrogen from air for clean energy", "ดูเพิ่มเติม →": "Learn more →", "ไฮโดรเจนอิสระในอากาศมีเพียงราว 0.5 ppm จึงไม่คุ้มเก็บตรง ๆ ทางที่ทำได้คือดึงไอน้ำจากอากาศแล้วแยกด้วยไฟฟ้า": "Free hydrogen in the air is only about 0.5 ppm, so collecting it directly isn’t worthwhile. The workable route is to draw water vapor from the air and split it with electricity.", "เชื้อเพลิงจรวดและเซลล์เชื้อเพลิง": "Rocket fuel and fuel cells", "ผลิตจากไอน้ำในอากาศ: ต้นแบบห้องทดลอง": "Produced from water vapor in the air: lab prototype", "ระดับ: ต้นแบบห้องทดลอง": "Level: lab prototype", "เทคโนโลยีชั้นบรรยากาศ": "Atmospheric Technology", "ดูดซับ ควบแน่น และแยกสารในอากาศ": "Adsorb, condense and separate substances in the air", "ใช้การดูดซับและการควบแน่นเก็บน้ำหรือก๊าซจากอากาศ รวมถึงแยกก๊าซหลักด้วยการแช่แข็ง": "Uses adsorption and condensation to collect water or gases from the air, including separating the main gases by freezing.", "เครื่องผลิตน้ำจากอากาศ": "Atmospheric water generators", "วัสดุดูดซับ เช่น ซีโอไลต์และ MOF": "Sorbent materials such as zeolites and MOFs", "ดักจับคาร์บอนไดออกไซด์จากอากาศ": "Direct air capture of carbon dioxide", "ระดับ: ใช้จริงบางส่วน": "Level: partly in real use", "เทคโนโลยีชีวไฟฟ้า": "Bioelectric Technology", "ประจุไฟฟ้าของกรดอะมิโนและซอฟต์แวร์": "Electric charge of amino acids and software", "กรดอะมิโนมีประจุตามค่า pH และซอฟต์แวร์คำนวณประจุโปรตีนได้ แต่การบันทึกประจุจากร่างกายรายบุคคลยังไม่มีหลักฐานรองรับ": "Amino acids carry charge depending on pH, and software can calculate protein charge, but recording charge from an individual’s body has no supporting evidence yet.", "ซอฟต์แวร์จำลองไฟฟ้าสถิตของโปรตีน": "Protein electrostatics simulation software", "เซ็นเซอร์ชีวไฟฟ้า เช่น ECG": "Bioelectric sensors such as ECG", "ระดับ: ส่วนใหญ่ยังเป็นแนวคิด": "Level: mostly still a concept", "การเงินและเศรษฐกิจโลก": "Finance & Global Economy", "วิเคราะห์ด้วยทีมอัลกอริทึม": "Analysis by a team of algorithms", "ทีมโมเดลอัลกอริทึมแบ่งงานกันอ่านข่าว ประเมินความเสี่ยง และพยากรณ์ตัวเลขเศรษฐกิจระยะสั้น": "A team of algorithmic models splits the work of reading news, assessing risk and forecasting short-term economic figures.", "ตรวจจับธุรกรรมผิดปกติ": "Detect abnormal transactions", "nowcasting จากข้อมูลความถี่สูง": "Nowcasting from high-frequency data", "ระดับ: ใช้งานจริงในอุตสาหกรรม": "Level: used in industry", "เอไอในชีวิตประจำวัน": "Everyday AI", "เครื่องมือเอไอที่ใช้ได้วันนี้": "AI tools you can use today", "เลือกและนำเครื่องมือเอไอมาใช้กับงานจริง ทั้งการเขียน สรุป แปลภาษา ถอดเสียง และวิเคราะห์ข้อมูล": "Choose and apply AI tools to real work, including writing, summarizing, translating, transcribing and data analysis.", "อบรมทีมงานใช้เอไออย่างปลอดภัย": "Train teams to use AI safely", "แนวทางตรวจสอบคำตอบและปกป้องข้อมูล": "Guidelines for checking answers and protecting data", "ระดับ: ใช้งานแพร่หลาย": "Level: widely used", "เกี่ยวกับ": "About ", "ศูนย์รวมเทคโนโลยีที่มุ่งอธิบายและประเมินนวัตกรรมด้านอวกาศ พลังงาน วิทยาศาสตร์ การเงิน และเอไอ โดยแยกชัดว่าสิ่งใดใช้ได้จริงแล้ว และสิ่งใดยังเป็นงานวิจัย": "A technology hub that explains and evaluates innovation in space, energy, science, finance and AI, clearly separating what already works in practice from what is still research.", "วิสัยทัศน์ของเรา →": "Our vision →", "นวัตกรรมของเรา": "Our Innovation", "พลังงานสะอาดจากอวกาศและบรรยากาศ": "Clean energy from space and the atmosphere", "ระบบจัดการสารในชั้นบรรยากาศ": "Atmospheric substance management systems", "เทคโนโลยีสุขภาพชีวไฟฟ้า": "Bioelectric health technology", "การวิเคราะห์การเงินด้วยเอไอ": "AI-powered financial analysis", "เอไอรุ่นใหม่ในชีวิตประจำวัน": "Next-generation AI in everyday life", "แดชบอร์ดข้อมูลโลก": "Global Data Dashboard", "เศรษฐกิจโลก": "Global economy", "ตัวอย่าง": "Sample", "การเติบโตพลังงานสะอาด": "Clean energy growth", "การใช้เอไอ": "AI adoption", "ตัวเลขและกราฟเป็นข้อมูลตัวอย่างสำหรับออกแบบ ไม่ใช่ข้อมูลจริง ต้องเชื่อมแหล่งข้อมูลจริงก่อนเผยแพร่": "Figures and charts are sample data for design purposes, not real data. Connect real data sources before publishing.", "เร็ว ๆ นี้": "Coming soon", "ไฮโดรเจนจากไอน้ำในอากาศทำงานอย่างไร": "How hydrogen from water vapor in the air works", "กรดอะมิโนกับประจุไฟฟ้า สิ่งที่รู้และยังไม่รู้": "Amino acids and electric charge: what we know and don’t", "โมเดลพยากรณ์เศรษฐกิจ แม่นยำแค่ไหน": "Economic forecasting models: how accurate are they?", "ร่วมสร้างโลกที่": "Help build a world ", "ฉลาดและเขียวขจี": "smarter and greener", "กว่าเดิม": " than ever", "เทคโนโลยีวันนี้ เพื่ออนาคตที่ดีกว่า": "Technology today, for a better tomorrow", "ติดต่อเรา →": "Contact us →", "ติดต่อเรา": "Contact Us", "เล่าโจทย์หรือหมวดเทคโนโลยีที่สนใจ เราจะติดต่อกลับ": "Tell us your challenge or the technology area you’re interested in, and we’ll get back to you.", "อีเมล": "Email", "[ใส่อีเมลของธุรกิจ]": "[Add business email]", "โทรศัพท์": "Phone", "[ใส่เบอร์โทร]": "[Add phone number]", "ที่อยู่": "Address", "[ใส่ที่อยู่]": "[Add address]", "ชื่อ": "Name", "อีเมลหรือเบอร์โทร": "Email or phone", "โจทย์หรือหมวดที่สนใจ": "Your challenge or area of interest", "ส่งข้อความ": "Send message", "เชื่อมต่อ • สร้างสรรค์ • เติบโต": "Connect • Create • Grow", "© 2026 TerraTech Hub เนื้อหาเพื่อให้ข้อมูลทั่วไป ไม่ใช่คำแนะนำทางการแพทย์หรือการลงทุน": "© 2026 TerraTech Hub. Content is for general information only and is not medical or investment advice.", "ใบรับรองลิขสิทธิ์": "Copyright Certificate", "หนังสือรับรองการแจ้งข้อมูลลิขสิทธิ์": "Copyright notification certificate", "TerraTech Hub หน้าแรก": "TerraTech Hub home", "เมนูหลัก": "Main menu", "เทคโนโลยี 5 หมวด": "5 technology categories", "กราฟแนวโน้มตัวอย่าง": "Sample trend chart", "เมนูท้ายหน้า": "Footer menu"};
+  var root=document.documentElement, lang='th';
+  var orig=new Map(), origAttr=new Map();
+  var MSG={th:'เวอร์ชันตัวอย่าง: ฟอร์มนี้ยังไม่ส่งข้อมูลไปที่ใด ใส่ช่องทางติดต่อจริงด้านซ้ายแทน',en:'Demo version: this form does not send data anywhere. Add your real contact details on the left instead.'};
+  var msg=document.getElementById('msg');
+  function textNodes(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,out=[];
+    while(n=w.nextNode()){
+      var p=n.parentNode&&n.parentNode.nodeName;
+      if(p==='SCRIPT'||p==='STYLE')continue;
+      if(msg&&msg.contains(n))continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function setLang(l){
+    lang=l;
+    textNodes().forEach(function(n){
+      if(!orig.has(n))orig.set(n,n.nodeValue);
+      var o=orig.get(n);
+      if(l==='th'){n.nodeValue=o;return}
+      var m=o.match(/^(\s*)([\s\S]*?)(\s*)$/),en=EN[m[2]];
+      if(en===undefined)return;
+      n.nodeValue=(en.charAt(0)===' '||en.charAt(en.length-1)===' ')?en:m[1]+en+m[3];
+    });
+    document.querySelectorAll('[aria-label],[alt]').forEach(function(el){
+      ['aria-label','alt'].forEach(function(a){
+        if(!el.hasAttribute(a))return;
+        var key=a+'|'+(el.__id||(el.__id=Math.random()));
+        if(!origAttr.has(key))origAttr.set(key,el.getAttribute(a));
+        var o=origAttr.get(key);
+        if(l==='th')el.setAttribute(a,o);
+        else if(EN[o]!==undefined)el.setAttribute(a,EN[o]);
+      });
+    });
+    root.setAttribute('lang',l);
+    document.getElementById('langTxt').textContent=l==='th'?'EN':'TH';
+    if(msg&&msg.dataset.on)msg.textContent=MSG[l];
+    try{localStorage.setItem('tth-lang',l)}catch(e){}
+  }
+  function setTheme(t){
+    if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    try{localStorage.setItem('tth-theme',t)}catch(e){}
+  }
+  document.getElementById('langBtn').addEventListener('click',function(){setLang(lang==='th'?'en':'th')});
+  document.getElementById('themeBtn').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light')});
+  document.getElementById('f').addEventListener('submit',function(){if(msg){msg.dataset.on='1';msg.textContent=MSG[lang]}});
+  var saved=null;try{saved=localStorage.getItem('tth-lang')}catch(e){}
+  if(saved==='en')setLang('en');
 })();
 </script>
 </body>
