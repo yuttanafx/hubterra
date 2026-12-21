@@ -3,7 +3,7 @@
   function say(t) { $('msg').textContent = t; }
   if (!DB.url || !DB.key) return say('ยังไม่ได้ตั้งค่า: ใส่ url และ key ในไฟล์ assets/config.js');
   var sb = supabase.createClient(DB.url, DB.key), news = [], editing = null;
-  var LABEL = { draft: 'รอตรวจ', published: 'เผยแพร่แล้ว', hidden: 'ซ่อน' };
+  var LABEL = { draft: 'ฉบับร่าง', published: 'กำลังแสดง', hidden: 'ซ่อนอยู่' };
   function ok(r) { if (r.error) { say('ผิดพลาด: ' + r.error.message); throw r.error; } return r.data; }
   function btn(text, fn) { var b = document.createElement('button'); b.textContent = text; b.onclick = fn; return b; }
   function row(text, buttons) {
@@ -17,8 +17,8 @@
     }).map(function (n) {
       function set(s) { return function () { sb.from('news').update({ status: s }).eq('id', n.id).then(ok).then(load); }; }
       return row('[' + LABEL[n.status] + '] ' + n.title, [
-        btn('เผยแพร่', set('published')), btn('ซ่อน', set('hidden')),
-        btn('แก้ไข', function () { editing = n.id; $('title').value = n.title; $('body').value = n.body; $('image').value = n.image; $('save').textContent = 'บันทึกการแก้ไข'; $('title').focus(); }),
+        btn('แสดง', set('published')), btn('ซ่อน', set('hidden')),
+        btn('แก้ไข', function () { editing = n.id; $('title').value = n.title; $('body').value = n.body; $('image').value = n.image; $('save').textContent = 'บันทึกการแก้ไข'; $('formTitle').textContent = 'แก้ไขข่าว'; $('title').focus(); }),
         btn('ลบ', function () { if (confirm('ลบข่าวนี้?')) sb.from('news').delete().eq('id', n.id).then(ok).then(load); })
       ]);
     }));
@@ -66,7 +66,20 @@
     ok(await (editing ? sb.from('news').update(data).eq('id', editing) : sb.from('news').insert(data)));
     e.target.reset(); say('บันทึกแล้ว'); load();
   };
-  $('nForm').onreset = function () { editing = null; $('save').textContent = 'บันทึกฉบับร่าง'; };
+  $('nForm').onreset = function () { editing = null; $('save').textContent = 'บันทึกฉบับร่าง'; $('formTitle').textContent = 'เพิ่มข่าวใหม่'; };
+  $('import').onclick = async function () {
+    this.disabled = true;
+    try {
+      var have = ok(await sb.from('news').select('title')).map(function (n) { return n.title; });
+      var now = Date.now();
+      var rows = (window.NEWS || []).filter(function (n) { return !have.includes(n.title); }).map(function (n, i) {
+        return { title: n.title, body: n.body, image: n.image, status: 'published', created_at: new Date(now - i * 60000).toISOString() };
+      });
+      if (rows.length) ok(await sb.from('news').insert(rows));
+      say(rows.length ? 'ดึงข่าวเข้ามา ' + rows.length + ' หัวข้อ' : 'ไม่มีหัวข้อใหม่ หัวข้อเดิมอยู่ในรายการแล้ว');
+      await load();
+    } finally { this.disabled = false; }
+  };
   $('filter').onchange = $('search').oninput = show;
   enter();
 })();

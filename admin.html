@@ -13,15 +13,17 @@ section{border:1px solid #234;border-radius:14px;padding:16px;margin:16px 0}
 <form id="login" hidden><input id="email" type="email" placeholder="อีเมล" required autocomplete="username"><input id="pass" type="password" placeholder="รหัสผ่าน" required autocomplete="current-password"><button>เข้าสู่ระบบ</button></form>
 <main id="app" hidden>
 <button id="out">ออกจากระบบ</button>
+<section><h2>คอลัมน์ข่าว</h2>
+<h3 id="formTitle">เพิ่มข่าวใหม่</h3>
+<form id="nForm"><input id="title" placeholder="หัวข้อ" required><textarea id="body" rows="6" placeholder="เนื้อข่าว"></textarea><input id="image" placeholder="ลิงก์รูป (หรือเลือกไฟล์ด้านล่าง)"><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><button id="save">บันทึกฉบับร่าง</button><button type="reset">ล้าง</button></form>
+<h3>รายการข่าว</h3>
+<button type="button" id="import">ดึงหัวข้อข่าวเดิมจากหน้าเว็บ</button>
+<select id="filter"><option value="">ทั้งหมด</option><option value="draft">ฉบับร่าง</option><option value="published">กำลังแสดง</option><option value="hidden">ซ่อนอยู่</option></select>
+<input id="search" placeholder="ค้นหาหัวข้อ"><div id="nList"></div></section>
 <section><h2>ช่อง YouTube</h2>
 <form id="chForm"><input id="chName" placeholder="ชื่อช่อง" required><input id="chUrl" placeholder="ลิงก์วิดีโอ เพลย์ลิสต์ หรือ youtube.com/channel/UC..." required><button>เพิ่มช่อง</button></form>
 <div id="chList"></div></section>
-<section><h2>เขียนข่าว</h2>
-<form id="nForm"><input id="title" placeholder="หัวข้อ" required><textarea id="body" rows="6" placeholder="เนื้อข่าว"></textarea><input id="image" placeholder="ลิงก์รูป (หรือเลือกไฟล์ด้านล่าง)"><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><button id="save">บันทึกฉบับร่าง</button><button type="reset">ล้าง</button></form></section>
-<section><h2>กรองข่าว</h2>
-<select id="filter"><option value="">ทั้งหมด</option><option value="draft">รอตรวจ</option><option value="published">เผยแพร่แล้ว</option><option value="hidden">ซ่อน</option></select>
-<input id="search" placeholder="ค้นหาหัวข้อ"><div id="nList"></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="assets/config.js"></script><script src="assets/youtube.js"></script><script src="assets/admin.js"></script>
+<script src="assets/config.js"></script><script src="assets/youtube.js"></script><script src="assets/news.js"></script><script src="assets/admin.js"></script>
 </body></html>
