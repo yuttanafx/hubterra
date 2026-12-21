@@ -6,6 +6,7 @@
       .then(function (r) { if (!r.ok) throw r.status; return r.json(); });
   }
   get('news?status=eq.published&order=created_at.desc&limit=30').then(function (rows) {
+    if (!rows.length) return; // ยังไม่มีข่าวเผยแพร่: คงการ์ดเดิมไว้
     window.NEWS = rows.map(function (n) {
       return { title: n.title, body: n.body, image: n.image, date: new Date(n.created_at).toLocaleDateString('th-TH') };
     });
