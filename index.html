@@ -191,6 +191,12 @@ footer nav{margin:0 auto}
 @media (max-width:1100px){.row{grid-template-columns:1fr 1fr}.row .stats-panel{grid-column:1/-1}.row2{grid-template-columns:1fr}}
 @media (max-width:860px){nav{display:none}.row,.contact{grid-template-columns:1fr}.hero .art{width:100%;opacity:.55}.hero{min-height:420px}header .btn{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .bg svg{transition:none}}
+button.ncard{font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer}
+#newsList{max-height:520px;overflow-y:auto}
+#newsBox{width:min(640px,92vw);max-height:85vh;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#newsBox::backdrop{background:rgba(0,0,0,.65)}
+#newsBox img{width:100%;max-height:300px;object-fit:cover;border-radius:10px}
+#newsBox p{white-space:pre-line}
 </style>
 <script>try{if(localStorage.getItem('tth-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
@@ -287,11 +293,8 @@ footer nav{margin:0 auto}
     <div class="row2">
       <section class="panel news" id="news">
         <h2>ข่าวและบทความ</h2>
-        <div class="cards">
-          <div class="ncard"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brightly_lit_STS-135_on_launch_pad_39a.jpg?width=800" alt="ยานขนส่งอวกาศ" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>ไฮโดรเจนจากไอน้ำในอากาศทำงานอย่างไร</div></div>
-          <div class="ncard"><img src="https://cdn.pixabay.com/photo/2017/04/29/13/16/ecg-2270728_1280.jpg" alt="การตรวจคลื่นไฟฟ้าหัวใจ" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>กรดอะมิโนกับประจุไฟฟ้า สิ่งที่รู้และยังไม่รู้</div></div>
-          <div class="ncard"><img src="https://cdn.pixabay.com/photo/2018/01/17/04/14/stock-exchange-3087396_1280.jpg" alt="ตลาดหลักทรัพย์" loading="lazy" referrerpolicy="no-referrer"><div><span>เร็ว ๆ นี้</span>โมเดลพยากรณ์เศรษฐกิจ แม่นยำแค่ไหน</div></div>
-        </div>
+        <div id="tv"></div>
+        <div class="cards" id="newsList"></div>
       </section>
       <section class="cta-box">
         <img class="art" src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=900" alt="โลกจากยานอพอลโล 17" loading="lazy" referrerpolicy="no-referrer">
@@ -405,5 +408,33 @@ footer nav{margin:0 auto}
   if(saved==='en')setLang('en');
 })();
 </script>
+<dialog id="newsBox" aria-labelledby="newsTitle"><img alt=""><h3 id="newsTitle"></h3><p></p><form method="dialog"><button class="tbtn" aria-label="ปิด">✕</button></form></dialog>
+<script src="assets/news.js"></script>
+<script>
+(function(){
+  var list=document.getElementById('newsList'),box=document.getElementById('newsBox');
+  function draw(){
+    var en=document.documentElement.lang==='en';
+    function t(n,k){return (en&&n[k+'En'])||n[k]||''}
+    list.textContent='';
+    (window.NEWS||[]).forEach(function(n){
+      var card=document.createElement(n.body?'button':'div');card.className='ncard';
+      var img=document.createElement('img');img.src=n.image;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+      var d=document.createElement('div'),date=document.createElement('span');date.textContent=t(n,'date');
+      d.append(date,t(n,'title'));card.append(img,d);
+      if(n.body){card.type='button';card.onclick=function(){
+        box.querySelector('img').src=n.image;
+        box.querySelector('h3').textContent=t(n,'title');
+        box.querySelector('p').textContent=t(n,'body');
+        box.showModal();
+      }}
+      list.append(card);
+    });
+  }
+  draw();
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<script src="assets/config.js"></script><script src="assets/youtube.js"></script><script src="assets/site-db.js"></script>
 </body>
 </html>
